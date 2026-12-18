@@ -1,0 +1,42 @@
+// lib.jsxinc - helpers prepended to every bridge script
+// Minimal JSON (ExtendScript has no native JSON)
+function JSON_stringify(v) {
+  var t = typeof v;
+  if (v === null || v === undefined) return 'null';
+  if (t === 'number') return isFinite(v) ? String(v) : 'null';
+  if (t === 'boolean') return String(v);
+  if (t === 'string') {
+    return '"' + v.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+      .replace(/\r/g, '\\n').replace(/\n/g, '\\n').replace(/\t/g, '\\t')
+      .replace(/[\u0000-\u001f]/g, ' ') + '"';
+  }
+  if (v instanceof Array) {
+    var a = [];
+    for (var i = 0; i < v.length; i++) a.push(JSON_stringify(v[i]));
+    return '[' + a.join(',') + ']';
+  }
+  if (t === 'object') {
+    var p = [];
+    for (var k in v) if (v.hasOwnProperty(k)) p.push(JSON_stringify(String(k)) + ':' + JSON_stringify(v[k]));
+    return '{' + p.join(',') + '}';
+  }
+  return 'null';
+}
+function JSON_parse(s) { return eval('(' + s + ')'); }
+
+function safe(fn, dflt) { try { return fn(); } catch (e) { return dflt === undefined ? null : dflt; } }
+function r2(n) { return Math.round(n * 100) / 100; }
+function bounds(o) { var b = o.geometricBounds; return [r2(b[0]), r2(b[1]), r2(b[2]), r2(b[3])]; } // [y1,x1,y2,x2]
+
+// Export one page of the active doc to PNG; returns path
+function exportPagePNG(doc, pageIndex, outPath, dpi) {
+  var pg = doc.pages[pageIndex];
+  app.pngExportPreferences.pngExportRange = PNGExportRangeEnum.EXPORT_RANGE;
+  app.pngExportPreferences.pageString = pg.name;
+  app.pngExportPreferences.exportResolution = dpi || 72;
+  app.pngExportPreferences.antiAlias = true;
+  app.pngExportPreferences.transparentBackground = false;
+  try { app.pngExportPreferences.exportingSpread = false; } catch (e) {}
+  doc.exportFile(ExportFormat.PNG_FORMAT, File(outPath), false);
+  return outPath;
+}

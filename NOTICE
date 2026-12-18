@@ -1,0 +1,18 @@
+claude-skills
+Copyright 2026 Mansur Arévalo
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+web-dream-loop builds on two earlier works:
+
+- dream-loop, by achimala (https://github.com/achimala/dream-loop), MIT License.
+  The loop mechanics come from it: a target to match, a fresh judge that scores
+  against it, and stall and exit rules.
+- The print-design skills by Hugo2128 (https://github.com/Hugo2128/skills),
+  Apache License 2.0. The roles come from them: a fresh concept designer, one
+  persistent implementer and a fresh critic each round.
+
+No files from either project are included. web-dream-loop and its agents are
+new text written for the web, except for a few phrases in
+skills/web-dream-loop/references/concept.md adapted from Hugo2128's
+print-design-concept skill (Apache License 2.0).

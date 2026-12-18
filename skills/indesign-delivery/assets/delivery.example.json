@@ -1,0 +1,25 @@
+{
+ "doc": "MyProject_Brochure.indd",
+ "outDir": "C:/path/to/project/exports/pdf",
+ "baseName": "MyProject_Brochure",
+ "jobs": [
+  "screen-spreads",
+  "screen-pages"
+ ],
+ "names": {},
+ "jpegQuality": "HIGH",
+ "preflight": true,
+ "linksRoot": "C:/path/to/project/links",
+ "accentSwatch": "Brand-Accent",
+ "renderCheck": {
+  "job": "screen-pages",
+  "pages": "1"
+ },
+ "handover": {
+  "enabled": false,
+  "dir": "C:/path/to/project/handoff/MyProject_ENTREGA_YYYY-MM-DD",
+  "packageName": "MyProject_Brochure_FINAL",
+  "docs": [],
+  "readme": null
+ }
+}
